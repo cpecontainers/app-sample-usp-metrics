@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/cpecontainers/app-sample-usp-metrics/compare/v0.2.0...v0.3.0) (2026-12-12)
+
+
+### Added
+
+* every release carries RDK-B bundles for arm64 and armv7 ([#9](https://github.com/cpecontainers/app-sample-usp-metrics/issues/9)) ([3b7db95](https://github.com/cpecontainers/app-sample-usp-metrics/commit/3b7db9586df0129ad9dfcae536b84f340f9d541f))
+
 ## [0.2.0](https://github.com/cpecontainers/app-sample-usp-metrics/compare/v0.1.1...v0.2.0) (2026-12-12)
 
 
