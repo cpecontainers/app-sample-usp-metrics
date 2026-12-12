@@ -69,3 +69,33 @@ records:
       - name: uninstall
         result: pass
         note: The process stopped and the object left the gateway's data model.
+  - appVersion: 0.3.0
+    date: 2026-12-12
+    firmware:
+      name: RDK-B
+      version: 2026Q1
+      build: rdk-generic-broadband-image-armefi64-rdk-broadband-20261210003214
+      architecture: arm64
+      target: emulated
+    executionEnvironment: default (dsm, Dobby)
+    evidence:
+      tier: reproduced
+      harness: https://github.com/ispx-limited/cpe-labs
+      procedure: https://github.com/cpecontainers/app-template/blob/main/docs/testing.md
+    result: pass
+    measured:
+      # Resident memory, read to the nearest kilobyte.
+      memoryBytes: 348000
+    checks:
+      - name: install
+        result: pass
+        note: Installed by InstallDU() from a bundle made by rdkb/bundle.sh.
+      - name: usp-broker
+        result: pass
+        note: Registered its object, with no network, through the Broker's socket bound into the bundle; the gateway's agent served a Get.
+      - name: host-proc
+        result: pass
+        note: MemoryTotal was the gateway's.
+      - name: uninstall
+        result: pass
+        note: The process stopped and the object left the gateway's data model.
