@@ -109,6 +109,32 @@ Device.SoftwareModules.InstallDU(
 Then, on the gateway, `obuspa -c get Device.X_CPECONTAINERS-IO_Metrics.`
 shows the object served by the gateway's agent.
 
+### On RDK-B
+
+RDK-B's software module manager fetches a tar of an OCI bundle over
+HTTP, and an install passes the app no settings: they are in the bundle.
+The release's `usp-metrics-rdkb-arm64.tar` works as it is. To change a
+setting, make a bundle around the released binary with
+[`rdkb/bundle.sh`](rdkb/bundle.sh), which needs `jq`:
+
+```bash
+rdkb/bundle.sh usp-metrics-aarch64-unknown-linux-musl arm64 usp-metrics.tar \
+  USP_METRICS_INTERVAL_SECONDS=10
+```
+
+Serve it from a host whose name has a dot in it, then:
+
+```
+Device.SoftwareModules.InstallDU(
+  URL="http://<host>/usp-metrics.tar",
+  UUID="<a UUID>",
+  ExecutionEnvRef="default")
+```
+
+The bundle gives the app a network namespace of its own with nothing in
+it, and binds in the Broker's sockets: it reaches the Broker and nothing
+else.
+
 ## Footprint
 
 | | |
@@ -154,6 +180,11 @@ Each architecture's image is also tagged by itself, `<version>-amd64`,
 cannot read a multi-architecture image. `images-by-architecture.txt` on
 the release lists them by digest, and each is signed.
 
+Each release also carries `usp-metrics-rdkb-arm64.tar` and
+`usp-metrics-rdkb-armv7.tar`, for RDK-B, which pulls no image: OCI
+bundles around the same binaries, in the same `SHA256SUMS` and
+attestations.
+
 ## Limitations
 
 - Releases before 0.2.0 were signed when the organisation was named
@@ -163,6 +194,9 @@ the release lists them by digest, and each is signed.
   That is the limit of the library's Service today.
 - The data model is described in this README only. There is no BBF data
   model document for it.
-- Not run on RDK-B, and not through a reboot.
+- Not run through a reboot. On RDK-B an app does not start again after a reboot until its
+  execution unit is set `Active`.
+- The armv7 RDK-B bundle has not been run. The template's has, as a
+  32-bit process on the 64-bit reference image.
 - The Unix domain socket is the only transport to the Broker.
 - Without a Broker the app samples and prints, and nobody can reach it.
