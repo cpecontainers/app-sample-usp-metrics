@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/cpecontainers/app-sample-usp-metrics/compare/v0.3.0...v0.4.0) (2026-12-16)
+
+
+### Added
+
+* a linux/mips64 build, for big-endian Octeon gateways ([#11](https://github.com/cpecontainers/app-sample-usp-metrics/issues/11)) ([b27ff3c](https://github.com/cpecontainers/app-sample-usp-metrics/commit/b27ff3c0e54c98886c48dd863352fd80f6badc17))
+
 ## [0.3.0](https://github.com/cpecontainers/app-sample-usp-metrics/compare/v0.2.0...v0.3.0) (2026-12-12)
 
 
