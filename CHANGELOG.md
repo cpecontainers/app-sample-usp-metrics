@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/cpecontainers/app-sample-usp-metrics/compare/v0.4.0...v0.4.1) (2026-12-22)
+
+
+### Fixed
+
+* stop when the gateway stops the app, on every runtime ([#13](https://github.com/cpecontainers/app-sample-usp-metrics/issues/13)) ([953d23e](https://github.com/cpecontainers/app-sample-usp-metrics/commit/953d23eb0e152ffef09a550a57da1d581147657c))
+
 ## [0.4.0](https://github.com/cpecontainers/app-sample-usp-metrics/compare/v0.3.0...v0.4.0) (2026-12-16)
 
 
