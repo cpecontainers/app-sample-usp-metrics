@@ -63,6 +63,7 @@ static SCHEMA: usp::service::Schema = usp::service::Schema {
         "Sample!",
         &["CPUUsage", "MemoryFree", "MemoryAvailable", "LoadAverage"],
     )],
+    tables: &[],
 };
 
 struct State {
@@ -141,6 +142,9 @@ fn line(state: &State) -> String {
 }
 
 fn main() {
+    // The app is its container's first process, which gets no stop
+    // signal unless it asks: without this a stop waits for the kill.
+    usp::stop::exit_on_signal();
     let once = std::env::args().any(|a| a == "--once");
     let env = |name: &str| std::env::var(name).ok().filter(|v| !v.is_empty());
     let interval = match env("USP_METRICS_INTERVAL_SECONDS").map(|v| v.parse::<u64>()) {
